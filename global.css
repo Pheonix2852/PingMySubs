@@ -71,7 +71,7 @@
   }
 
   .home-avatar {
-    @apply size-16 rounded-full;
+    @apply size-14 rounded-full;
   }
 
   .home-user-name {
@@ -79,7 +79,7 @@
   }
 
   .home-add-icon {
-    @apply size-12 border-2 rounded-4xl;
+    @apply size-9 border-2 rounded-4xl;
   }
 
   .home-balance-card {
