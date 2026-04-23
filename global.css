@@ -79,7 +79,7 @@
   }
 
   .home-add-icon {
-    @apply size-12;
+    @apply size-12 border-2 rounded-4xl;
   }
 
   .home-balance-card {
@@ -127,7 +127,7 @@
   }
 
   .upcoming-icon {
-    @apply size-14;
+    @apply size-10;
   }
 
   .upcoming-price {
@@ -159,7 +159,7 @@
   }
 
   .sub-icon {
-    @apply size-16 rounded-lg;
+    @apply size-12 rounded-lg;
   }
 
   .sub-copy {
@@ -179,11 +179,11 @@
   }
 
   .sub-price {
-    @apply mb-1 text-lg font-sans-bold text-primary;
+    @apply mb-1 text-lg font-sans-bold text-primary mr-1;
   }
 
   .sub-billing {
-    @apply text-sm font-sans-medium text-muted-foreground;
+    @apply text-sm font-sans-medium text-muted-foreground mr-1;
   }
 
   .sub-body {
