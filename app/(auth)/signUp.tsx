@@ -1,6 +1,7 @@
 import { useAuth, useSignUp } from "@clerk/expo";
 import { Link, useRouter, type Href } from "expo-router";
 import { styled } from "nativewind";
+import { usePostHog } from "posthog-react-native";
 import { useState } from "react";
 import { Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
@@ -12,6 +13,7 @@ const SignUp = () => {
   const { signUp, errors, fetchStatus } = useSignUp();
   const { isSignedIn } = useAuth();
   const router = useRouter();
+  const posthog = usePostHog();
 
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -42,6 +44,14 @@ const SignUp = () => {
       password,
     });
 
+    if (error) {
+      console.error(JSON.stringify(error, null, 2));
+      posthog.capture("user_sign_up_failed", {
+        error_message: error.message,
+      });
+      return;
+    }
+
     // Send verification email
     if (!error) {
       await signUp.verifications.sendEmailCode();
@@ -60,6 +70,12 @@ const SignUp = () => {
             console.log(session?.currentTask);
             return;
           }
+
+          posthog.identify(emailAddress, {
+            $set: { email: emailAddress },
+            $set_once: { sign_up_date: new Date().toISOString() },
+          });
+          posthog.capture("user_signed_up", { email: emailAddress });
 
           const url = decorateUrl("/(tabs)");
           if (url.startsWith("http")) {
