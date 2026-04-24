@@ -2,7 +2,7 @@ import { useAuth, useSignUp } from "@clerk/expo";
 import { Link, useRouter, type Href } from "expo-router";
 import { styled } from "nativewind";
 import { useState } from "react";
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import { SafeAreaView as RNSafeAreaView } from "react-native-safe-area-context";
 
@@ -100,7 +100,7 @@ const SignUp = () => {
               <View className="auth-brand-block">
                 <View className="auth-logo-wrap">
                   <View className="auth-logo-mark">
-                    <Text className="auth-logo-mark-text">R</Text>
+                    <Image source={require("@/assets/icons/logo.png")} className="size-14" />
                   </View>
                   <View>
                     <Text className="auth-wordmark">PingMySubs</Text>
@@ -169,11 +169,10 @@ const SignUp = () => {
             <View className="auth-brand-block">
               <View className="auth-logo-wrap">
                 <View className="auth-logo-mark">
-                  <Text className="auth-logo-mark-text">R</Text>
+                  <Image source={require("@/assets/icons/logo.png")} className="size-14" />
                 </View>
                 <View>
-                  <Text className="auth-wordmark">Recurrly</Text>
-                  <Text className="auth-wordmark-sub">SUBSCRIPTIONS</Text>
+                  <Text className="auth-wordmark">PingMySubs</Text>
                 </View>
               </View>
               <Text className="auth-title">Create your account</Text>
