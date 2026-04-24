@@ -1,50 +1,99 @@
-# Welcome to your Expo app 👋
+![Project Cover](assets/Mockup.png)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+# PingMySubs
 
-## Get started
+![Version](https://img.shields.io/badge/version-1.0.0-0ea5e9)
+![Platform](https://img.shields.io/badge/platform-Expo%20%7C%20React%20Native-111827)
+![Language](https://img.shields.io/badge/language-TypeScript-3178c6)
 
-1. Install dependencies
+PingMySubs helps users track recurring subscriptions in one place.
 
-   ```bash
-   npm install
-   ```
+It is a mobile-first app built with Expo Router that combines authentication, subscription management, and analytics events so users can quickly see what is active, what renews soon, and what to review or cancel.
 
-2. Start the app
+## 🚀 What the Project Does
 
-   ```bash
-   npx expo start
-   ```
+- Authenticates users and gates the app behind secure sign-in.
+- Shows a home dashboard with current subscriptions and upcoming renewals.
+- Lets users create new subscriptions with category and billing frequency.
+- Provides a searchable subscriptions view for faster account cleanup.
+- Captures product analytics events for key user actions.
 
-In the output, you'll find options to open the app in a
+## 🛠 Tech Stack
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- Frontend: React Native, Expo, Expo Router
+- Styling: NativeWind, Tailwind CSS, global utility classes
+- State Management: Zustand
+- Auth: Clerk for Expo
+- Analytics: PostHog (posthog-react-native)
+- Utilities: Day.js, clsx
+- Language and Tooling: TypeScript, ESLint, PostCSS
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## ✨ Features
 
-## Get a fresh project
+- Onboarding flow with clear app value proposition
+- Email and password sign-in with verification support
+- Protected tab navigation for authenticated users
+- Home dashboard with upcoming renewals window
+- Add-subscription modal with validation and category tagging
+- Expandable subscription cards with detailed billing metadata
+- Search subscriptions by name, category, or plan
+- Settings page with profile snapshot and sign-out
 
-When you're ready, run:
+## 💡 Why This Project is Useful
+
+Subscription sprawl makes it easy to lose track of recurring charges. PingMySubs gives users a single surface to monitor renewals, identify unnecessary spending, and stay in control of monthly commitments.
+
+It is especially useful for freelancers, students, creators, and developers who depend on many tools across design, productivity, and AI.
+
+The differentiator is the combination of simple UX, authenticated user flows, and event instrumentation from day one, making it practical both as a consumer app and as a production-ready starter for subscription-based product ideas.
+
+## Quick Start
+
+### Prerequisites
+
+- Node.js 18+
+- npm
+- Expo-compatible device, emulator, or simulator
+
+### Install
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Configure Environment
 
-## Learn more
+Create a .env file in the project root:
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY=your_clerk_publishable_key
+EXPO_PUBLIC_POSTHOG_API_KEY=your_posthog_api_key
+EXPO_PUBLIC_POSTHOG_HOST=https://us.i.posthog.com
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### Run
 
-## Join the community
+```bash
+npm run start
+```
 
-Join our community of developers creating universal apps.
+Optional platform commands:
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+npm run android
+npm run ios
+npm run web
+```
+
+## Project Structure
+
+```text
+app/
+  (auth)/           # Authentication routes
+  (tabs)/           # Main app tabs (home, subscriptions, insights, settings)
+  onboarding.tsx    # Entry onboarding screen
+components/         # Shared UI building blocks
+constants/          # Theme, icons, and seed data
+lib/                # Store and utility helpers
+src/config/         # Third-party runtime configuration
+```
