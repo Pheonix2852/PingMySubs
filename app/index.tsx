@@ -8,5 +8,5 @@ export default function Index() {
     return null;
   }
 
-  return <Redirect href={(isSignedIn ? "/(tabs)" : "/(auth)/signIn") as Href} />;
+  return <Redirect href={(isSignedIn ? "/(tabs)" : "/onboarding") as Href} />;
 }

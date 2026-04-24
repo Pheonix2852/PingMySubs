@@ -1,7 +1,6 @@
 import CreateSubscriptionModal from "@/components/CreateSubscriptionModal";
 import ListHeading from "@/components/ListHeading";
 import { useUser } from "@clerk/expo";
-
 import SubscriptionCard from "@/components/SubscriptionCard";
 import UpcomingSubscriptions from "@/components/UpcomingSubscriptions";
 import { HOME_BALANCE } from "@/constants/data";
