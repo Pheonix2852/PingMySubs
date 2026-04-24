@@ -24,6 +24,7 @@ declare global {
     price: number;
     currency?: string;
     billing: string;
+    frequency?: string;
     renewalDate?: string;
     color?: string;
   }
@@ -44,10 +45,7 @@ declare global {
     daysLeft: number;
   }
 
-  interface UpcomingSubscriptionCardProps extends Omit<
-    UpcomingSubscription,
-    "id"
-  > {}
+  interface UpcomingSubscriptionCardProps extends Omit<UpcomingSubscription, "id"> {}
 
   interface ListHeadingProps {
     title: string;
